@@ -8,6 +8,7 @@ New to the ecosystem? Follow the [new developer learning path](New-Developer-Lea
 
 | Page | Outcome |
 |---|---|
+| [Package guide](Choose-a-Saplings-Package) | Identify the libraries behind the Starter profile and choose a package for your feature. |
 | [01 — Ecosystem architecture](Ecosystem-Architecture) | Understand runtime, control plane, package ownership and trust boundaries. |
 | [02 — Getting started](Getting-Started-with-Saplings) | Select a path, install tools, run a first SDK operation and start the Starter. |
 | [03 — Build a SaaS application](Build-a-SaaS-Application) | Build an approval-oriented internal application, from scaffold to tested feature. |

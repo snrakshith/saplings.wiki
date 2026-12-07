@@ -21,6 +21,16 @@ Settings form -> POST /api/starter/profile -> verified session
 
 The profile route uses its store directly; not every feature follows a generic SDK resource pattern. Read the concrete implementation before changing it.
 
+## See the request in your browser
+
+While signed in as the member, open your browser's developer tools and select **Network**. Filter by `profile`, then save **River** with **Providers** checked. Select the **POST** request and inspect its JSON payload. For that example, the two submitted fields are:
+
+```json
+{"displayName": "River", "interests": ["providers"]}
+```
+
+Reload Settings and select the **GET** request to the same path. Its response contains the saved profile. Compare the two in the backend route above. The submitted fields describe the edit, while the verified session tells the route whose record to read or write. For a package-by-package explanation of this request, see [Choose a Saplings package](Choose-a-Saplings-Package).
+
 ## Inspect it yourself
 
 From the repository root:
@@ -37,6 +47,8 @@ rg -n 'profile.updated|Save profile|audit' templates/starter/frontend/test/start
 ## A small first change
 
 As an exercise, add a new **documentation** interest to your own checkout. The backend schema and frontend list are separate, so changing only the UI would submit an unsupported value and changing only the API would not expose it in the form.
+
+All paths in steps 1–4 are relative to `templates/starter/`.
 
 1. In `backend/src/features/workspace-profile.ts`, add `'documentation'` to the existing `z.enum` values. Keep the strict object and other bounds intact.
 2. In `frontend/src/features/settings/WorkspaceProfile.tsx`, add `['documentation', 'Documentation']` to `areas`.
