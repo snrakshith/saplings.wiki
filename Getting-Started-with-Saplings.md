@@ -2,6 +2,8 @@
 
 [Handbook](Saplings-Developer-Handbook) · [Architecture](Ecosystem-Architecture) · [Build an application](Build-a-SaaS-Application)
 
+New to Saplings? The [new developer learning path](New-Developer-Learning-Path) explains the prerequisites, local sign-in and first feature in more detail. Keep the [glossary](Saplings-Concepts-and-Glossary) open as you read.
+
 ## 1. Choose your entry point
 
 | Goal | Recommended path |

@@ -4,6 +4,8 @@ Build, extend, secure and operate a TypeScript SaaS application using Saplings. 
 
 ## Start here
 
+New to the ecosystem? Follow the [new developer learning path](New-Developer-Learning-Path), use the [concepts and glossary](Saplings-Concepts-and-Glossary), and [trace a real feature](Trace-the-Workspace-Profile). These pages explain the basics before you move on to the reference guides below.
+
 | Page | Outcome |
 |---|---|
 | [01 — Ecosystem architecture](Ecosystem-Architecture) | Understand runtime, control plane, package ownership and trust boundaries. |
@@ -22,7 +24,7 @@ Saplings is a modular toolkit, not a hosted SaaS product. It provides server SDK
 
 ## Your first hour
 
-1. Read the architecture overview and pick the SDK-only, Starter, or generated application route.
+1. Follow the [new developer learning path](New-Developer-Learning-Path) and choose the SDK-only, Starter, or generated application route.
 2. Match the repository's Node and pnpm versions. Run the local Starter or SDK example.
 3. Open the Console and explore the local workspace; review drafts before applying configuration.
 4. Add one tenant-scoped feature and its negative tests. Only then introduce durable infrastructure.

@@ -62,20 +62,19 @@ Example SDK service slice (uses the existing `projects` resource for a small lea
 import type { ActorContext, SaplingSDK } from '@saplings/sdk';
 
 export async function createProject(
-  sdk: SaplingSDK, actor: ActorContext, input: unknown, key: string,
+  sdk: SaplingSDK, actor: ActorContext, input: unknown,
 ) {
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !('name' in input) || typeof input.name !== 'string' ||
       Object.keys(input).length !== 1 || !input.name.trim() ||
       input.name.trim().length > 100) throw new Error('Invalid name');
-  if (!/^[A-Za-z0-9_-]{8,128}$/.test(key)) throw new Error('Invalid idempotency key');
   await sdk.authorize(actor, 'projects:write');
-  const row = await sdk.projects.create(actor, { name: input.name.trim() }, key);
+  const row = await sdk.projects.create(actor, { name: input.name.trim() });
   return { id: row.id, name: row.name };
 }
 ```
 
-Map validation errors and SDK errors to safe HTTP responses at the application boundary. Verify the `projects.create` signature in the selected SDK release. Configure access enforcement; the example does not implement login or production persistence.
+Map validation errors and SDK errors to safe HTTP responses at the application boundary. Verify the `projects.create` signature in the selected SDK release. Configure access enforcement; the example does not implement login, idempotency or production persistence. Implement and test idempotency separately for your application; do not assume this SDK operation accepts a key.
 
 ## 5. Connect the frontend
 
